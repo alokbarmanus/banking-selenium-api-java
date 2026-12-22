@@ -1,0 +1,220 @@
+openapi: 3.0.3
+info:
+  title: JPMC Banking API
+  description: >
+    Backend API for JPMC Online Banking application.
+    Shared by Developer team to QA team for test planning and automation.
+  version: 1.0.0
+  contact:
+    name: Developer Team
+    email: dev-team@jpmc.com
+
+servers:
+  - url: http://localhost:8081
+    description: Developer local server (real API)
+  - url: http://localhost:8089
+    description: QA mock server (WireMock)
+
+tags:
+  - name: Authentication
+    description: Login and logout operations
+  - name: Accounts
+    description: Account information
+  - name: Transfer
+    description: Money transfer operations
+  - name: Transactions
+    description: Transaction history
+
+paths:
+
+  /api/auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: User login
+      description: >
+        Authenticates the user with username and password.
+        Returns success with username, or 401 on wrong credentials.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  example: Admin
+                password:
+                  type: string
+                  example: admin123
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  username:
+                    type: string
+                    example: Admin
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  message:
+                    type: string
+                    example: Invalid credentials
+
+  /api/accounts/summary:
+    get:
+      tags:
+        - Accounts
+      summary: Get account summary
+      description: >
+        Returns account number and available balance for the logged-in user.
+        No authentication header required in mock. Real API will require token.
+      responses:
+        '200':
+          description: Account summary returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accountNumber:
+                    type: string
+                    example: ACC-00123456
+                  balance:
+                    type: string
+                    example: "5,250.00"
+
+  /api/transfer:
+    post:
+      tags:
+        - Transfer
+      summary: Transfer money
+      description: >
+        Transfers money to a target account.
+        If toAccount contains "INVALID", returns 400 Insufficient funds.
+        Any valid account returns 200 success.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - toAccount
+                - amount
+              properties:
+                toAccount:
+                  type: string
+                  example: ACC-00999999
+                amount:
+                  type: string
+                  example: "100.00"
+      responses:
+        '200':
+          description: Transfer successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Transfer completed
+        '400':
+          description: Transfer failed - Insufficient funds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  message:
+                    type: string
+                    example: Insufficient funds
+
+  /api/transactions:
+    get:
+      tags:
+        - Transactions
+      summary: Get transaction history
+      description: >
+        Returns list of recent transactions for the logged-in user.
+        Pass header Authorization=invalid to simulate 401 Unauthorized (mock only).
+      parameters:
+        - in: header
+          name: Authorization
+          required: false
+          schema:
+            type: string
+          description: Pass "invalid" to trigger 401 response in mock server
+      responses:
+        '200':
+          description: Transaction list returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  transactions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          example: TXN001
+                        type:
+                          type: string
+                          example: Transfer
+                        amount:
+                          type: string
+                          example: "100.00"
+                        date:
+                          type: string
+                          example: "2026-12-20"
+              example:
+                transactions:
+                  - id: TXN001
+                    type: Transfer
+                    amount: "100.00"
+                    date: "2026-12-20"
+                  - id: TXN002
+                    type: Deposit
+                    amount: "500.00"
+                    date: "2026-12-19"
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  message:
+                    type: string
+                    example: Unauthorized

@@ -1,0 +1,130 @@
+openapi: 3.0.0
+info:
+  title: JPMC Online Banking API
+  description: API documentation for JPMC Online Banking application
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8089
+    description: Mock Server (Sprint 1-3)
+  - url: http://api.jpmc-banking.internal
+    description: Real Backend Server (Sprint 4+)
+
+paths:
+
+  /api/auth/login:
+    post:
+      summary: User Login
+      description: Authenticate user with username and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  example: Admin
+                password:
+                  type: string
+                  example: admin123
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  username:
+                    type: string
+                    example: Admin
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  message:
+                    type: string
+                    example: Invalid credentials
+
+  /api/accounts/summary:
+    get:
+      summary: Get Account Summary
+      description: Returns account number and available balance for logged-in user
+      responses:
+        '200':
+          description: Account summary retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accountNumber:
+                    type: string
+                    example: ACC-00123456
+                  balance:
+                    type: string
+                    example: "5,250.00"
+        '401':
+          description: Unauthorized - user not logged in
+
+  /api/transfer:
+    post:
+      summary: Transfer Money
+      description: Transfer money to another account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - toAccount
+                - amount
+              properties:
+                toAccount:
+                  type: string
+                  example: ACC-00999999
+                amount:
+                  type: string
+                  example: "100"
+      responses:
+        '200':
+          description: Transfer successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Transfer completed
+        '400':
+          description: Transfer failed - insufficient funds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  message:
+                    type: string
+                    example: Insufficient funds

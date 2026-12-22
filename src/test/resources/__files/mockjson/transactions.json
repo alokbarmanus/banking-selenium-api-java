@@ -1,0 +1,6 @@
+{
+  "transactions": [
+    { "id": "TXN001", "type": "Transfer", "amount": "100.00", "date": "2026-12-20" },
+    { "id": "TXN002", "type": "Deposit",  "amount": "500.00", "date": "2026-12-19" }
+  ]
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JPMC Banking Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PAGE 1: LOGIN -->
+    <div id="loginPage" class="container">
+        <div class="login-box">
+            <h1>JPMorgan Chase</h1>
+            <h3>Online Banking</h3>
+            <div id="errorMessage" class="error hidden">
+                Invalid username or password.
+            </div>
+            <input type="text" id="username" placeholder="Username" />
+            <input type="password" id="password" placeholder="Password" />
+            <button id="loginButton" onclick="doLogin()">Login</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: ACCOUNT SUMMARY -->
+    <div id="accountSummaryPage" class="container hidden">
+        <div class="dashboard-box">
+            <h1>JPMorgan Chase</h1>
+            <h3 id="welcomeMessage">Welcome!</h3>
+            <div class="account-card">
+                <p class="label">Account Number</p>
+                <p id="accountNumber" class="value">--</p>
+                <p class="label">Available Balance</p>
+                <p id="accountBalance" class="value balance">--</p>
+            </div>
+            <button id="transferButton" onclick="showTransferPage()">Transfer Money</button>
+            <button id="transactionsButton" class="btn-secondary" onclick="showTransactionsPage()">View Transactions</button>
+            <button class="btn-secondary" onclick="doLogout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: TRANSFER MONEY -->
+    <div id="transferPage" class="container hidden">
+        <div class="dashboard-box">
+            <h1>JPMorgan Chase</h1>
+            <h3>Transfer Money</h3>
+            <div id="transferSuccess" class="success hidden">
+                Transfer successful!
+            </div>
+            <div id="transferError" class="error hidden">
+                Insufficient funds.
+            </div>
+            <input type="text" id="toAccount" placeholder="To Account Number" />
+            <input type="number" id="transferAmount" placeholder="Amount" />
+            <button id="submitTransferButton" onclick="doTransfer()">Submit Transfer</button>
+            <button class="btn-secondary" onclick="showAccountSummary()">Back</button>
+        </div>
+    </div>
+
+    <!-- PAGE 4: TRANSACTIONS -->
+    <div id="transactionsPage" class="container hidden">
+        <div class="dashboard-box">
+            <h1>JPMorgan Chase</h1>
+            <h3>Transaction History</h3>
+            <div id="transactionList"></div>
+            <button class="btn-secondary" onclick="showAccountSummary()">Back</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

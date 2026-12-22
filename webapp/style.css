@@ -1,0 +1,139 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box, .dashboard-box, .transfer-box {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 320px;
+}
+
+h1 {
+    color: #003087;
+    margin-bottom: 5px;
+}
+
+h3 {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #003087;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #00509e;
+}
+
+.error {
+    background-color: #ffe0e0;
+    color: #cc0000;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+.account-card {
+    background: #f5f8ff;
+    border: 1px solid #c0d0ef;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: left;
+}
+
+.label {
+    color: #888;
+    font-size: 12px;
+    margin: 6px 0 2px 0;
+}
+
+.value {
+    color: #003087;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 8px 0;
+}
+
+.balance {
+    font-size: 24px;
+    color: #006400;
+}
+
+.btn-secondary {
+    background-color: #888;
+    margin-top: 8px;
+}
+
+.btn-secondary:hover {
+    background-color: #666;
+}
+
+.txn-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.txn-table th {
+    background-color: #003087;
+    color: white;
+    padding: 8px;
+}
+
+.txn-table td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.txn-table tr:hover {
+    background-color: #f0f4ff;
+}
+
+.success {
+    background-color: #e0ffe0;
+    color: #006400;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
